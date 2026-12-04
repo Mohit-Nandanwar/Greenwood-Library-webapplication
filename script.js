@@ -1,18 +1,27 @@
-const menuButton = document.querySelector('.menu-toggle');
-const navigation = document.querySelector('.primary-nav');
+const menuButton = document.querySelector('#menu-toggle');
+const navigation = document.querySelector('#primary-nav');
+
+function closeNavigation() {
+  navigation?.classList.add('hidden');
+  navigation?.classList.remove('flex');
+  menuButton?.setAttribute('aria-expanded', 'false');
+  menuButton?.setAttribute('aria-label', 'Open navigation');
+}
 
 menuButton?.addEventListener('click', () => {
-  const isOpen = navigation.classList.toggle('is-open');
+  const isOpen = navigation?.classList.contains('hidden') ?? false;
+  if (isOpen) {
+    navigation?.classList.remove('hidden');
+    navigation?.classList.add('flex');
+  } else {
+    closeNavigation();
+  }
   menuButton.setAttribute('aria-expanded', String(isOpen));
   menuButton.setAttribute('aria-label', isOpen ? 'Close navigation' : 'Open navigation');
 });
 
 navigation?.querySelectorAll('a').forEach((link) => {
-  link.addEventListener('click', () => {
-    navigation.classList.remove('is-open');
-    menuButton?.setAttribute('aria-expanded', 'false');
-    menuButton?.setAttribute('aria-label', 'Open navigation');
-  });
+  link.addEventListener('click', closeNavigation);
 });
 
 const joinDialog = document.querySelector('.join-dialog');
@@ -41,14 +50,4 @@ document.querySelector('#join-form')?.addEventListener('submit', (event) => {
   const message = form.querySelector('.form-message');
   message.textContent = `Thanks, ${name}! This demo form is ready to connect to the library's membership inbox.`;
   form.reset();
-});
-
-// Fallback for the event image address in case the source is unavailable.
-const eventImages = document.querySelectorAll('.event-image img');
-eventImages.forEach((image) => {
-  image.addEventListener('error', () => {
-    if (image.src.includes('PK6tWcyWB5W4eoLsyywWEE.jpg')) {
-      image.src = 'https://files.manuscdn.com/search-media/310519664020418087/PK6tWcyWB5W4eoLsyywWEE/MoCxoAwngQNu2PMqWDrehF.jpg';
-    }
-  });
 });
